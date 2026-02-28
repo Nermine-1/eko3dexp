@@ -1,0 +1,18 @@
+{
+  "name": "eko3d",
+  "private": true,
+  "version": "3.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "vite": "^4.4.5"
+  },
+  "dependencies": {
+    "mind-ar": "^1.2.5",
+    "three": "^0.153.0"
+  }
+}

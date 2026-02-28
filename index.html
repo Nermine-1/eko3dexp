@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>EKO3D — AINC'26 Experience</title>
+
+  <meta name="theme-color" content="#0d0221" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="description"
+    content="EKO3D — Expérience de Réalité Augmentée avec Intelligence Artificielle. Défi IA ARSII 2026." />
+
+  <!-- Preconnect to fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+</head>
+
+<body>
+  <div id="app">
+    <!-- UI Panels -->
+    <div id="app-root">
+
+      <!-- Splash Screen -->
+      <section id="splash" class="ui-panel">
+        <div class="logo-container">
+          <div class="logo-glow"></div>
+          <img src="/mascott.png" alt="EKO Mascot" class="mascot-preview" id="mascot-preview">
+        </div>
+        <h1 class="title-main">EKO3D</h1>
+        <p class="tagline">The AI Night Challenge Experience</p>
+
+        <div id="boot-status"
+          style="margin-top: 20px; font-family: 'Share Tech Mono'; font-size: 10px; color: var(--accent-gold); display: none;">
+          CHARGEMENT DES SYSTÈMES...
+        </div>
+
+        <button class="btn-launch" id="btn-start" style="pointer-events: all; z-index: 1001;">
+          DÉMARRER L'EXPÉRIENCE
+        </button>
+      </section>
+
+      <!-- HUD Overlay -->
+      <section id="hud" class="ui-panel">
+        <header class="hud-top-bar">
+          <div class="status-pill">
+            <div class="dot-pulse"></div>
+            <span id="status-text">INITIALISATION AR...</span>
+          </div>
+          <div id="fps-counter" style="font-family: 'Share Tech Mono'; font-size: 8px; opacity: 0.3;">0 FPS</div>
+        </header>
+
+        <div class="scanner-box" id="scanner">
+          <div class="corner tl"></div>
+          <div class="corner tr"></div>
+          <div class="corner bl"></div>
+          <div class="corner br"></div>
+          <div class="scan-line"></div>
+        </div>
+
+        <div id="bubble">👋 Bonjour ! Je suis EKO !</div>
+
+        <!-- Welcome banner (shown on first detection — avatar visible behind) -->
+        <div id="welcome-overlay" class="welcome-banner">
+          <div class="welcome-pill">
+            <div class="welcome-dot"></div>
+            <span class="welcome-text">Welcome to AI Night Challenge</span>
+            <div class="welcome-progress"><div class="welcome-bar"></div></div>
+          </div>
+        </div>
+
+        <!-- Animation menu — bottom floating pill bar -->
+        <nav class="anim-bar" id="anim-menu">
+          <button class="anim-chip" data-anim="wave" title="Wave">
+            <span class="anim-chip-icon">👋</span>
+            <span class="anim-chip-label">Wave</span>
+          </button>
+          <button class="anim-chip" data-anim="dance" title="Dance">
+            <span class="anim-chip-icon">💃</span>
+            <span class="anim-chip-label">Dance</span>
+          </button>
+          <button class="anim-chip" data-anim="jump" title="Jump">
+            <span class="anim-chip-icon">🚀</span>
+            <span class="anim-chip-label">Jump</span>
+          </button>
+          <button class="anim-chip" data-anim="spin" title="Spin">
+            <span class="anim-chip-icon">🔄</span>
+            <span class="anim-chip-label">Spin</span>
+          </button>
+        </nav>
+
+        <!-- Rescan button -->
+        <button class="btn-rescan" id="btn-rescan">
+          <span class="rescan-icon">🔍</span>
+          <span>RESCANNER</span>
+        </button>
+
+        <footer class="controls-bottom" id="controls-bottom">
+          <button class="btn-circle" id="btn-flip" title="Retourner caméra">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M1 4v6h6"/><path d="M23 20v-6h-6"/><path d="M20.49 9A9 9 0 005.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 013.51 15"/></svg>
+          </button>
+          <button class="btn-circle" id="btn-mic" title="Microphone">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z"/><path d="M19 10v2a7 7 0 01-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+          </button>
+          <button class="btn-circle shutter" id="btn-photo" title="Photo">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/></svg>
+          </button>
+          <button class="btn-circle record-btn" id="btn-video" title="Vidéo">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
+          </button>
+        </footer>
+
+        <!-- Avatar speech bubble (tracks avatar head in 3D) -->
+        <div id="avatar-speech" class="avatar-speech">
+          <div class="avatar-speech-tail"></div>
+          <div class="avatar-speech-content">
+            <div id="speech-user" class="speech-user"></div>
+            <div id="speech-avatar" class="speech-avatar"></div>
+          </div>
+        </div>
+
+        <!-- Download toast notification -->
+        <div id="download-toast" class="download-toast">
+          <span class="toast-icon">✅</span>
+          <span class="toast-text">Saved!</span>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- AR Container -->
+    <div id="ar-container" style="position: fixed; inset: 0; z-index: 1;"></div>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+
+</html>
